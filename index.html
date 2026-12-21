@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎁 10초 크리스마스·연말 선물 추천기</title>
+<meta name="description" content="대상·예산·성향 3번 클릭이면 끝! 크리스마스·연말 선물을 10초 만에 골라 드려요.">
+<meta name="theme-color" content="#0e3b2c">
+<meta property="og:title" content="🎁 10초 크리스마스·연말 선물 추천기">
+<meta property="og:description" content="대상·예산·성향 3번 클릭이면 끝! 올해 크리스마스 선물, 10초 만에 골라 드려요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<style>
+  :root{
+    --green-900:#0a2b20;
+    --green-800:#0e3b2c;
+    --green-700:#13513c;
+    --green-600:#1c6b4f;
+    --cream:#fffdf7;
+    --cream-2:#f7f1e3;
+    --red:#d63a3a;
+    --red-dark:#b52b2b;
+    --gold:#f5c451;
+    --ink:#17302a;
+    --muted:#6b7f78;
+    --line:#e6dfcf;
+    --radius:18px;
+    --shadow:0 8px 24px rgba(0,0,0,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    background:
+      radial-gradient(1200px 500px at 100% -10%, rgba(245,196,81,.16), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(255,255,255,.07), transparent 55%),
+      linear-gradient(180deg, var(--green-800) 0%, var(--green-900) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    min-height:100vh;
+    min-height:100dvh;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .snow span{position:absolute;top:-5%;color:#fff;opacity:.5;font-size:14px;animation:fall linear infinite}
+  .snow span:nth-child(1){left:8%;animation-duration:11s;animation-delay:-2s;font-size:12px}
+  .snow span:nth-child(2){left:24%;animation-duration:14s;animation-delay:-8s;font-size:18px}
+  .snow span:nth-child(3){left:42%;animation-duration:12s;animation-delay:-4s;font-size:11px}
+  .snow span:nth-child(4){left:58%;animation-duration:16s;animation-delay:-10s;font-size:16px}
+  .snow span:nth-child(5){left:73%;animation-duration:13s;animation-delay:-6s;font-size:12px}
+  .snow span:nth-child(6){left:88%;animation-duration:15s;animation-delay:-1s;font-size:15px}
+  @keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg)}
+    100%{transform:translateY(110vh) rotate(360deg)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .snow{display:none}
+    *{animation:none!important;transition:none!important}
+  }
+  .wrap{
+    position:relative;z-index:1;
+    max-width:520px;margin:0 auto;
+    padding:max(18px, env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  header{text-align:center;color:#fff;padding:10px 0 14px}
+  .brand-emoji{font-size:44px;line-height:1;display:inline-block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+  header h1{font-size:22px;font-weight:800;margin:8px 0 4px;letter-spacing:-.02em}
+  header p{margin:0;color:#cfe6da;font-size:14px}
+  .card{
+    background:var(--cream);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:20px 18px;
+    border:1px solid rgba(255,255,255,.6);
+  }
+  .progress{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+  .progress .bar{flex:1;height:6px;border-radius:99px;background:var(--cream-2);overflow:hidden}
+  .progress .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green-600),var(--gold));border-radius:99px;transition:width .3s ease}
+  .progress .num{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .step-title{margin:0 0 2px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .step-sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opts.one{grid-template-columns:1fr}
+  .opt{
+    display:flex;align-items:center;gap:12px;
+    width:100%;text-align:left;cursor:pointer;
+    background:#fff;border:1.5px solid var(--line);
+    border-radius:14px;padding:13px 12px;
+    color:var(--ink);font-family:inherit;
+    transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+  }
+  .opt:active{transform:scale(.97)}
+  .opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .opt .ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--cream-2);display:grid;place-items:center;font-size:21px}
+  .opt .txt{min-width:0}
+  .opt .txt b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .opt .txt small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+  .opt:hover{border-color:var(--green-600);box-shadow:0 4px 14px rgba(14,59,44,.12)}
+  .back{
+    display:inline-flex;align-items:center;gap:4px;
+    background:none;border:none;color:var(--muted);
+    font-family:inherit;font-size:13.5px;font-weight:700;
+    padding:6px 4px;margin:-4px 0 8px -4px;cursor:pointer;
+  }
+  .back:focus-visible{outline:3px solid var(--gold);border-radius:8px}
+  .back[hidden]{display:none}
+  /* result */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .chip{font-size:12.5px;font-weight:700;background:var(--cream-2);border:1px solid var(--line);color:var(--green-700);border-radius:99px;padding:5px 10px}
+  .result-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .result-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .result-head span{font-size:12px;color:var(--muted);white-space:nowrap}
+  .picks{display:flex;flex-direction:column;gap:12px}
+  .pick{
+    position:relative;background:#fff;border:1.5px solid var(--line);
+    border-radius:16px;padding:14px 14px 13px;
+    box-shadow:0 3px 10px rgba(14,59,44,.05);
+  }
+  .pick.top{border-color:var(--gold);background:linear-gradient(180deg,#fffdf3,#fff)}
+  .pick .rank{
+    position:absolute;top:-10px;left:14px;
+    background:var(--green-700);color:#fff;font-size:11.5px;font-weight:800;
+    padding:3px 9px;border-radius:99px;letter-spacing:.02em;
+  }
+  .pick.top .rank{background:var(--red)}
+  .pick .name{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;letter-spacing:-.01em;margin:2px 0 5px;padding-top:2px}
+  .pick .name .em{font-size:21px;flex:0 0 auto}
+  .pick .why{margin:0 0 11px;font-size:13.5px;color:#42564f}
+  .pick .why::before{content:"💡 ";font-size:12px}
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;text-decoration:none;text-align:center;
+    background:linear-gradient(180deg,#e24646,var(--red-dark));
+    color:#fff;font-weight:800;font-size:14.5px;
+    padding:12px 12px;border-radius:12px;
+    box-shadow:0 4px 12px rgba(181,43,43,.28);
+  }
+  .cta:active{transform:scale(.98)}
+  .cta span{font-weight:600;font-size:12px;opacity:.92}
+  .cta[data-c="gift"]{background:linear-gradient(180deg,#e24646,var(--red-dark))}
+  .cta[data-c="toy"]{background:linear-gradient(180deg,#2a86c9,#1c6399);box-shadow:0 4px 12px rgba(28,99,153,.28)}
+  .cta[data-c="xmas"]{background:linear-gradient(180deg,#1c6b4f,#0e3b2c);box-shadow:0 4px 12px rgba(14,59,44,.28)}
+  .cta[data-c="food"]{background:linear-gradient(180deg,#e08a1e,#b86a0c);box-shadow:0 4px 12px rgba(184,106,12,.28)}
+  .cta[data-c="home"]{background:linear-gradient(180deg,#7a5bb5,#5a3f92);box-shadow:0 4px 12px rgba(90,63,146,.28)}
+  .cta[data-c="kitchen"]{background:linear-gradient(180deg,#3a8f8a,#256b67);box-shadow:0 4px 12px rgba(37,107,103,.28)}
+  .more{margin-top:16px}
+  .more h3{font-size:13px;margin:0 0 8px;color:var(--muted);font-weight:800}
+  .more-links{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .mini{
+    display:block;text-decoration:none;background:var(--cream-2);
+    border:1px solid var(--line);border-radius:12px;
+    padding:9px 8px;text-align:center;color:var(--ink);
+  }
+  .mini b{display:block;font-size:11.5px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+  .mini small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+  .mini .e{font-size:18px;display:block;margin-bottom:2px}
+  .notice{
+    margin-top:16px;background:#f3efe3;border-radius:12px;
+    padding:10px 12px;font-size:11.5px;color:#5b6a65;line-height:1.55;
+    border:1px dashed #d8cfba;
+  }
+  .actions{display:flex;gap:10px;margin-top:14px}
+  .btn{
+    flex:1;font-family:inherit;font-size:14.5px;font-weight:800;
+    border-radius:13px;padding:13px 10px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .btn.primary{background:var(--green-700);color:#fff;border:1.5px solid var(--green-700)}
+  .btn.ghost{background:#fff;color:var(--green-700);border:1.5px solid var(--green-700)}
+  .btn:active{transform:scale(.98)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  footer{
+    text-align:center;color:#a9c4b6;font-size:11.5px;line-height:1.6;
+    padding:18px 8px 4px;
+  }
+  footer p{margin:0 0 6px}
+  .hide{display:none!important}
+  .fade{animation:fadeIn .28s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:rgba(12,34,26,.95);color:#fff;font-size:13.5px;font-weight:700;
+    padding:11px 18px;border-radius:99px;z-index:20;
+    transition:opacity .2s ease, transform .2s ease;
+    max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:360px){
+    .opts{grid-template-columns:1fr}
+    header h1{font-size:20px}
+    .more-links{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"><span>❄</span><span>❅</span><span>❄</span><span>❆</span><span>❅</span><span>❄</span></div>
+
+<div class="wrap">
+  <header>
+    <span class="brand-emoji" aria-hidden="true">🎁</span>
+    <h1>10초 크리스마스·연말 선물 추천기</h1>
+    <p>클릭 3번이면 선물 고민 끝! 🎄</p>
+  </header>
+
+  <main class="card" id="app" aria-live="polite">
+    <!-- STEP 1: 대상 -->
+    <section id="step1" class="step">
+      <div class="progress">
+        <div class="bar"><i style="width:33%"></i></div>
+        <span class="num">1 / 3</span>
+      </div>
+      <button class="back" id="back1" hidden>← 이전</button>
+      <h2 class="step-title">누구에게 선물하나요?</h2>
+      <p class="step-sub">받는 사람을 먼저 고르면 반은 끝나요.</p>
+      <div class="opts one" id="optsTarget"></div>
+    </section>
+
+    <!-- STEP 2: 예산 -->
+    <section id="step2" class="step hide">
+      <div class="progress">
+        <div class="bar"><i style="width:66%"></i></div>
+        <span class="num">2 / 3</span>
+      </div>
+      <button class="back" id="back2">← 이전</button>
+      <h2 class="step-title">예산은 어느 정도인가요?</h2>
+      <p class="step-sub">부담 없는 금액대를 골라 주세요.</p>
+      <div class="opts" id="optsBudget"></div>
+    </section>
+
+    <!-- STEP 3: 성향 -->
+    <section id="step3" class="step hide">
+      <div class="progress">
+        <div class="bar"><i style="width:100%"></i></div>
+        <span class="num">3 / 3</span>
+      </div>
+      <button class="back" id="back3">← 이전</button>
+      <h2 class="step-title">어떤 성향인가요?</h2>
+      <p class="step-sub">취향을 알면 추천이 달라져요.</p>
+      <div class="opts" id="optsTendency"></div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="result" class="step hide">
+      <div class="chips" id="chips"></div>
+      <div class="result-head">
+        <h2>이 조합엔 이 3가지! ✨</h2>
+        <span id="comboCount"></span>
+      </div>
+      <div class="picks" id="picks"></div>
+
+      <div class="more">
+        <h3>🎪 함께 둘러보면 좋은 기획전</h3>
+        <div class="more-links" id="moreLinks"></div>
+      </div>
+
+      <div class="notice">
+        이 페이지에는 쿠팡 파트너스 활동으로 수수료를 받을 수 있는 링크가 포함되어 있습니다.
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" id="btnAgain">🔁 다시 고르기</button>
+        <button class="btn primary" id="btnShare">📋 결과 링크 복사</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>🎁 10초 크리스마스·연말 선물 추천기 · 무료 웹툴</p>
+    <p>이 페이지에는 쿠팡 파트너스 활동으로 수수료를 받을 수 있는 링크가 포함되어 있습니다.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var LINKS = {
+    gift:    {e:"🎁", label:"크리스마스 선물 마켓", until:"~12/24", url:"https://link.coupang.com/a/jEBpYfSkTc"},
+    toy:     {e:"🧸", label:"토이 크리스마스 SALE", until:"~12/24", url:"https://link.coupang.com/a/jEBmfGRnz2"},
+    xmas:    {e:"🎄", label:"X-MAS 홀리데이 특가", until:"~12/25", url:"https://link.coupang.com/a/jEBh1z0lMq"},
+    food:    {e:"🍽️", label:"크리스마스 푸드 마켓", until:"~12/27", url:"https://link.coupang.com/a/jEBlIk4KFo"},
+    home:    {e:"🏠", label:"집꾸미기 SALE", until:"~12/26", url:"https://link.coupang.com/a/jEBnutRsNU"},
+    kitchen: {e:"🍳", label:"주방용품 SALE", until:"~12/27", url:"https://link.coupang.com/a/jEBmZtif1g"}
+  };
+
+  var TARGETS = [
+    {k:"child",    e:"🧒", label:"아이·조카",   sub:"초등·유아"},
+    {k:"lover",    e:"💑", label:"연인",         sub:"우리 둘"},
+    {k:"coworker", e:"💼", label:"직장 동료·지인", sub:"감사한 분"},
+    {k:"family",   e:"👨‍👩‍👧", label:"부모님·가족", sub:"소중한 가족"},
+    {k:"friend",   e:"🙌", label:"친구",         sub:"절친·친한 친구"}
+  ];
+
+  var BUDGETS = [
+    {k:"1",  e:"💵", label:"1만 원대",    sub:"가볍게 1~2만 원"},
+    {k:"3",  e:"💳", label:"3만 원대",    sub:"2~4만 원"},
+    {k:"5",  e:"💰", label:"5만 원대",    sub:"4~7만 원"},
+    {k:"10", e:"💎", label:"10만 원 이상", sub:"7만 원 이상"}
+  ];
+
+  var TENDENCIES = [
+    {k:"practical", e:"🧰", label:"실용파",       sub:"매일 쓰는 게 최고"},
+    {k:"mood",      e:"🕯️", label:"감성·분위기파", sub:"보기만 해도 기분 좋은"},
+    {k:"food",      e:"🍪", label:"먹거리·간식파", sub:"먹으면 행복해지는"},
+    {k:"fun",       e:"🎮", label:"취미·놀이파",   sub:"재밌게 노는 게 최고"}
+  ];
+
+  // 5 대상 × 4 예산 × 4 성향 = 80 조합 × Top 3
+  // item: [이모지, 선물명, 왜 좋은지 한 줄, (선택) 링크키]
+  var G = {
+    /* ================= 아이·조카 ================= */
+    "child|1|practical":[
+      ["🖍️","컬러링북 + 크레파스 세트","그림 그리다 금방 닳는 크레파스는 여분이 있는 게 최고예요"],
+      ["🧦","캐릭터 양말 5켤레 세트","매일 갈아 신는 건 제일 사랑받는 실용템이에요"],
+      ["🧴","무향 키즈 핸드크림·립밤","겨울에 갈라지는 손과 입술에 딱 좋아요"]
+    ],
+    "child|1|mood":[
+      ["✨","별빛 미니 무드등","잠들기 전 방을 포근하게 밝혀줘요"],
+      ["🧸","미니 인형 키링","가방에 달고 다니는 단짝 친구가 돼요"],
+      ["🎄","LED 미니 크리스마스 트리","아이 방에 나만의 트리가 생겨요"]
+    ],
+    "child|1|food":[
+      ["🍬","캐릭터 젤리·초콜릿 세트","어른이 대신 골라주는 간식은 왜 이렇게 좋을까요"],
+      ["🍫","초콜릿 어드벤트 캘린더","하루에 하나씩 여는 24일의 재미가 있어요"],
+      ["🍪","미니 쿠키·과자 세트","한 봉지씩 나눠 먹기 좋은 사이즈예요"]
+    ],
+    "child|1|fun":[
+      ["🫧","비눗방울 머신·버블 세트","실내에서도 밖에서도 반응이 폭발적이에요"],
+      ["🧩","미니 퍼즐·두뇌 게임","한 시간 순삭! 가성비 좋은 놀잇감이에요"],
+      ["🎨","지점토·클레이 세트","손으로 만지고 만드는 걸 제일 좋아해요"]
+    ],
+
+    "child|3|practical":[
+      ["🎒","초등 필통 + 문구 세트","새 학기까지 두고두고 쓰는 실속 선물이에요"],
+      ["🥤","캐릭터 보온병","학교 가는 길에 따뜻한 물 한 모금이 좋아요"],
+      ["⏰","알람 탁상시계","스스로 시간을 보는 습관을 선물해요"]
+    ],
+    "child|3|mood":[
+      ["❄️","눈 내리는 무드등","방 안에서 눈 오는 크리스마스를 즐길 수 있어요"],
+      ["🎠","회전 목마 오르골","오르골 소리를 들으며 잠드는 밤이 좋아요"],
+      ["🎅","산타·눈사람 인형 세트","방 구석이 순식간에 크리스마스가 돼요"]
+    ],
+    "child|3|food":[
+      ["🍪","수제 쿠키·마카롱 세트","사탕 대신 깔끔하게 즐기는 디저트 선물이에요"],
+      ["🎂","크리스마스 케이크 DIY 키트","집에서 케이크를 직접 만들어 보는 체험이에요"],
+      ["🍭","대용량 젤리 박스","친구들과 나눠 먹기 좋아요"]
+    ],
+    "child|3|fun":[
+      ["🧱","블록·레고 호환 세트","만들고 또 만드는 무한 놀이가 가능해요"],
+      ["🎲","어린이 보드게임 1종","온 가족이 둘러앉아 시간 가는 줄 몰라요"],
+      ["🚗","RC 미니카·트랙","바닥만 있으면 집이 놀이터가 돼요"]
+    ],
+
+    "child|5|practical":[
+      ["🎧","어린이 블루투스 헤드폰","차에서도 소리를 크게 키우지 않아도 돼요"],
+      ["⌚","어린이 손목시계","시간 약속을 배우는 첫 시계로 좋아요"],
+      ["🪑","독서대·키즈 책상 정리함","숙제할 때 자세와 책상을 잡아줘요"]
+    ],
+    "child|5|mood":[
+      ["🌌","프로젝터 무드등","천장에 별과 눈이 쏟아져 침대가 우주가 돼요"],
+      ["🏕️","캐릭터 텐트 + 조명 세트","집 안에 나만의 비밀 아지트가 완성돼요"],
+      ["🎄","LED 대형 크리스마스 트리","거실이 순식간에 크리스마스 분위기로 변해요"]
+    ],
+    "child|5|food":[
+      ["🎄","크리스마스 디저트 선물 박스","예쁜 상자에 담긴 달콤한 세트는 열 때도 즐거워요"],
+      ["🍓","제철 딸기 박스","겨울 한정 딸기로 온 식구가 행복해져요"],
+      ["🥨","오븐 베이킹 키트","함께 구워 먹는 시간이 최고의 선물이에요"]
+    ],
+    "child|5|fun":[
+      ["🧲","자석블록 큰 세트","창의력이 쑥쑥 커서 몇 년을 가지고 놀아요"],
+      ["🚂","기차·자동차 트랙 대세트","세트로 받으면 놀이 규모가 달라져요"],
+      ["🎳","어린이 볼링·실내 놀이 세트","집에서 뛰어노는 체육 시간이 돼요"]
+    ],
+
+    "child|10|practical":[
+      ["⌚","어린이 스마트워치","연락과 위치 확인까지 되는 안심 선물이에요"],
+      ["🛴","어린이 킥보드","방학 동안 야외 활동이 늘어나요"],
+      ["📚","학습 교구·전집 세트","배우는 걸 놀이처럼 익히게 해줘요"]
+    ],
+    "child|10|mood":[
+      ["🎪","실내 놀이텐트 + 무드등 풀세트","생일과 크리스마스를 한 번에 해결해요"],
+      ["🎹","어린이 미니 전자피아노","불빛과 소리로 감성 놀이를 즐겨요"],
+      ["🛏️","캐릭터 침구 풀세트","아이 방을 꾸며주는 선물로 인기 만점이에요"]
+    ],
+    "child|10|food":[
+      ["🍰","프리미엄 케이크·디저트 세트","생일처럼 특별한 크리스마스가 돼요"],
+      ["🍫","수제 초콜릿 선물 세트","한 조각씩 아껴 먹는 즐거움이 있어요"],
+      ["🎂","고급 디저트 종합 박스","온 가족이 나눠 먹기 좋은 넉넉한 사이즈예요"]
+    ],
+    "child|10|fun":[
+      ["🎁","트램폴린","집에서 에너지를 발산시키는 최고의 선물이에요"],
+      ["🏰","대형 블록 타워·자석블럭 200pcs","온 가족이 같이 만드는 대작 프로젝트가 돼요"],
+      ["🛝","실내 미끄럼틀·놀이기구","집이 작은 놀이터로 변신해요"]
+    ],
+
+    /* ================= 연인 ================= */
+    "lover|1|practical":[
+      ["🧴","핸드크림","겨울에 가장 자주 쓰는 실용 선물이에요"],
+      ["🧦","보온 수면양말","발 시린 연인에게 센스 있는 선물이에요"],
+      ["🔌","멀티 충전 케이블","데이트 가방에 하나쯤 꼭 필요한 아이템이에요"]
+    ],
+    "lover|1|mood":[
+      ["🕯️","미니 향초","불을 켜면 그 순간 바로 무드가 완성돼요"],
+      ["✨","별빛 미니 무드등","침대 옆 사진 찍기 좋은 조명이 돼요"],
+      ["🧸","커플 미니 인형 키링","가방에 나란히 달면 커플템 완성!"]
+    ],
+    "lover|1|food":[
+      ["🍫","수제 초콜릿·트러플","달콤함은 연인 선물의 기본이죠"],
+      ["☕","드립백 커피 세트","매일 아침을 여는 작은 선물이에요"],
+      ["🍪","마카롱·쿠키 세트","한 입에 사르르 녹는 달콤함이에요"]
+    ],
+    "lover|1|fun":[
+      ["🧩","커플 퍼즐·보드게임","둘이 앉아서 하루 종일 놀 수 있어요"],
+      ["🎨","DIY 커플 머그컵 키트","세상에 하나뿐인 컵을 함께 만들어요"],
+      ["🎮","미니 레트로 게임기","같이 하면 추억이 두 배로 커져요"]
+    ],
+
+    "lover|3|practical":[
+      ["☕","보온 텀블러","하루 종일 따뜻한 커피를 마실 수 있어요"],
+      ["🛋️","극세사 담요","겨울 소파와 침대에 필수템이에요"],
+      ["🧣","머플러·장갑","찬 바람을 막아주는 실용 아이템이에요"]
+    ],
+    "lover|3|mood":[
+      ["🌹","유리 돔 장미 무드등","시들지 않는 장미로 로맨틱한 무드를 줘요"],
+      ["🖼️","미니 포토 프레임·폴라로이드","사진 한 장이 오래 남는 선물이 돼요"],
+      ["🕯️","미니 디퓨저·향수 미니어처","집에 두면 그 향이 기억에 남아요"]
+    ],
+    "lover|3|food":[
+      ["🍰","미니 케이크·디저트 세트","웃으며 사진 찍기 좋은 선물이에요"],
+      ["🎂","케이크 DIY 키트","같이 만들면 추억이 두 배가 돼요"],
+      ["☕","고급 원두·티 세트","집에서 즐기는 카페 한 잔이 돼요"]
+    ],
+    "lover|3|fun":[
+      ["🎲","커플 보드게임 2종","데이트 코스가 집으로 옮겨 와요"],
+      ["🕹️","레트로 미니 게임기","옛날 오락실 추억을 함께 나눠요"],
+      ["🧩","3D 메탈 퍼즐","같이 맞춰 완성하는 입체 퍼즐이에요"]
+    ],
+
+    "lover|5|practical":[
+      ["🔌","무선 충전기 + 보조배터리 세트","출퇴근 필수템을 세트로 선물해요"],
+      ["🧥","기모 후리스·가디건","따뜻함은 사랑이라는 말이 있어요"],
+      ["💆","목·어깨 안마기","하루 종일 앉아 있는 연인에게 딱이에요"]
+    ],
+    "lover|5|mood":[
+      ["🎁","언박싱 이벤트 박스","여는 내내 즐거운 서프라이즈가 가득해요"],
+      ["🕯️","디퓨저·캔들 선물 세트","방 분위기를 한 단계 올려줘요"],
+      ["📷","폴라로이드 카메라","둘만의 순간을 바로 찍어 간직해요"]
+    ],
+    "lover|5|food":[
+      ["🍓","제철 딸기 케이크 세트","겨울 한정 딸기로 달콤한 크리스마스를 보내요"],
+      ["🍽️","와인·치즈 안주 세트","집에서 즐기는 작은 와인바가 돼요"],
+      ["🍲","밀키트·홈파티 세트","함께 요리하는 크리스마스 이브가 돼요"]
+    ],
+    "lover|5|fun":[
+      ["🎮","닌텐도 스위치 게임·액세서리","같이 하면 두 배로 재밌는 게임이에요"],
+      ["🎲","파티 보드게임 세트","친구들 불러도 신나는 세트예요"],
+      ["🔊","블루투스 스피커","노래 들으며 홈파티 분위기를 내요"]
+    ],
+
+    "lover|10|practical":[
+      ["⌚","스마트워치·밴드","매일 차고 다니는 선물이라 마음이 오래 가요"],
+      ["🔥","전기 담요·온수매트","겨울 침대가 달라져요"],
+      ["🎧","무선 이어폰","출퇴근길을 함께하는 선물이에요"]
+    ],
+    "lover|10|mood":[
+      ["💍","커플링·목걸이","오래 남는 기념 선물이에요"],
+      ["📷","인스탁스 카메라","사진 찍는 재미가 가득해요"],
+      ["🕯️","프리미엄 디퓨저·조명 세트","첫인상급 인테리어 선물이에요"]
+    ],
+    "lover|10|food":[
+      ["🥩","스테이크·샴페인 홈파티 세트","집에서 즐기는 파인다이닝 같아요"],
+      ["🍾","와인 2병 + 글라스 세트","기념일처럼 특별한 밤을 만들어요"],
+      ["🎂","프리미엄 케이크·디저트 박스","특별한 날의 완성은 디저트죠"]
+    ],
+    "lover|10|fun":[
+      ["🎮","닌텐도 스위치 본체","둘이 같이 하는 최고의 선물이에요"],
+      ["🎧","프리미엄 블루투스 스피커","집이 콘서트장처럼 변해요"],
+      ["📸","액션캠·여행 촬영 키트","함께 떠날 여행이 기대돼요"]
+    ],
+
+    /* ================= 직장 동료·지인 ================= */
+    "coworker|1|practical":[
+      ["☕","드립백 원두 세트","사무실에서 가장 반가운 선물이에요"],
+      ["🖊️","고급 볼펜","업무용으로 바로 써먹는 실용템이에요"],
+      ["🧴","핸드크림","책상에 두기 좋은 겨울 필수품이에요"]
+    ],
+    "coworker|1|mood":[
+      ["🕯️","미니 향초·방향제","책상 위에 작은 분위기를 더해요"],
+      ["🌿","미니 화분·다육이","책상이 살아있는 느낌이 들어요"],
+      ["☕","감성 머그컵","탕비실 인싸템이 돼요"]
+    ],
+    "coworker|1|food":[
+      ["☕","드립백 커피 세트","매일 한 잔씩 사무실에서 즐겨요"],
+      ["🍫","초콜릿 세트","책상 서랍에 두면 꼭 필요한 간식이에요"],
+      ["🍪","미니 쿠키·마카롱 세트","탕비실에 올려두면 같이 나눠 먹기 좋아요"]
+    ],
+    "coworker|1|fun":[
+      ["🎲","미니 보드게임·카드게임","점심시간 인싸템이에요"],
+      ["🧩","미니 퍼즐·큐브","머리 식히기 딱 좋아요"],
+      ["🎯","미니 다트·게임","사무실 스트레스를 날려요"]
+    ],
+
+    "coworker|3|practical":[
+      ["🥤","보온 텀블러","탕비실에서 쓰기 딱 좋은 선물이에요"],
+      ["🖊️","만년필·필기도구 세트","포장이 예쁜 실용템이에요"],
+      ["🔌","멀티 충전기","사무실에 하나쯤 있으면 인기 짱이에요"]
+    ],
+    "coworker|3|mood":[
+      ["🕯️","미니 디퓨저","사무실에서 기분 전환하기 좋아요"],
+      ["🎄","미니 크리스마스 트리","사무실에 크리스마스 분위기를 줘요"],
+      ["🌹","유리 돔 플라워 무드등","책상 위 감성 담당이에요"]
+    ],
+    "coworker|3|food":[
+      ["🍵","티백·허브차 세트","사무실에서 편하게 즐기기 좋아요"],
+      ["🍪","수제 쿠키 세트","동료들이 다 같이 나눠 먹을 수 있어요"],
+      ["☕","원두 세트","커피 좋아하는 동료에게 딱이에요"]
+    ],
+    "coworker|3|fun":[
+      ["🎮","보드게임 1종","회식 대신 같이 놀 거리가 생겨요"],
+      ["🧩","큐브·두뇌 퍼즐","쉬는 시간 필수템이에요"],
+      ["🏀","미니 농구·다트 세트","사무실 분위기 메이커가 돼요"]
+    ],
+
+    "coworker|5|practical":[
+      ["🔌","무선 충전기·보조배터리","출퇴근 필수템 세트예요"],
+      ["🎧","무선 이어폰","점심시간 유튜브용으로 딱이에요"],
+      ["🪑","허리 쿠션·받침","장시간 앉아 있는 직장인 필수템이에요"]
+    ],
+    "coworker|5|mood":[
+      ["☕","고급 머그컵·티 세트","포장이 예쁜 감성 선물이에요"],
+      ["🌿","우드 인센스·디퓨저 세트","사무실에 두면 품격이 올라가요"],
+      ["🕯️","캔들 워머 세트","집에서 쓰기 좋은 무드템이에요"]
+    ],
+    "coworker|5|food":[
+      ["🎁","종합 간식 선물 박스","탕비실에 두면 인기 폭발이에요"],
+      ["☕","고급 원두·드립백 세트","실패 없는 선물 1순위예요"],
+      ["🍫","수제 초콜릿 명품 세트","마음 전하기 딱 좋은 선물이에요"]
+    ],
+    "coworker|5|fun":[
+      ["🎲","파티 보드게임 세트","연말 회식 필수템이에요"],
+      ["🔊","블루투스 스피커","캠핑과 모임에서 빛을 발해요"],
+      ["🎯","실내 게임 세트","퇴근 후 스트레스 해소에 좋아요"]
+    ],
+
+    "coworker|10|practical":[
+      ["⌚","스마트워치·밴드","매일 쓰는 선물이라 감동이 커요"],
+      ["💆","목·어깨 마사지기","책상에 앉아 있는 분께 최고예요"],
+      ["🎧","노이즈캔슬링 이어폰","집중이 필요한 분께 딱이에요"]
+    ],
+    "coworker|10|mood":[
+      ["🕯️","프리미엄 디퓨저·캔들 세트","집 분위기를 바꿔주는 선물이에요"],
+      ["💐","프리저브드 플라워","책상에 두는 시들지 않는 꽃이에요"],
+      ["💡","인테리어 무드 조명","집에서도 쓰는 감성템이에요"]
+    ],
+    "coworker|10|food":[
+      ["🍽️","홈파티 와인·안주 세트","연말 모임용으로 제격이에요"],
+      ["🍖","한우 육포·견과 선물 세트","고급스러운 식품 선물이에요"],
+      ["🎁","프리미엄 커피·티 세트","감사한 분께 드리기 좋아요"]
+    ],
+    "coworker|10|fun":[
+      ["🕹️","미니 게임기·레트로 콘솔","추억을 자극하는 선물이에요"],
+      ["🎧","노이즈캔슬링 헤드폰","출퇴근과 업무에 둘 다 좋아요"],
+      ["🏓","실내 스포츠 세트","홈트와 취미로 일석이조예요"]
+    ],
+
+    /* ================= 부모님·가족 ================= */
+    "family|1|practical":[
+      ["🧦","발열 양말·수면양말","겨울에 제일 반가운 실용템이에요"],
+      ["🧴","핸드크림·보습 세트","건조한 겨울 피부에 꼭 필요해요"],
+      ["🧤","기모 장갑","추위 타는 부모님께 딱 좋아요"]
+    ],
+    "family|1|mood":[
+      ["🕯️","향초·방향제","집에 들어오면 기분 좋은 향이 반겨줘요"],
+      ["🌿","미니 화분","창가에 두는 작은 기쁨이에요"],
+      ["🎄","미니 크리스마스 트리","집 안에 크리스마스가 찾아와요"]
+    ],
+    "family|1|food":[
+      ["🍵","티백·홍차 세트","식후 한 잔의 여유를 선물해요"],
+      ["🍪","쿠키·약과 세트","부모님 입맛에 딱 맞는 한과예요"],
+      ["🍊","제철 감귤·사과","겨울 과일은 맛으로 효도하죠"]
+    ],
+    "family|1|fun":[
+      ["🎲","가족 보드게임·카드게임","주말에 온 가족이 둘러앉기 좋아요"],
+      ["🧩","미니 퍼즐","손으로 맞추는 재미로 시간 순삭이에요"],
+      ["🎯","다트·미니 게임","집에서 가볍게 즐기기 좋아요"]
+    ],
+
+    "family|3|practical":[
+      ["🔥","온열 찜질팩·어깨 온열","하루 종일 따뜻하게 지낼 수 있어요"],
+      ["🧣","머플러","외출할 때 꼭 필요한 겨울 필수품이에요"],
+      ["🧺","생활용품 선물세트","세제·주방용품까지 실속 그 자체예요"]
+    ],
+    "family|3|mood":[
+      ["🎄","LED 크리스마스 트리","온 가족의 크리스마스를 만들어 줘요"],
+      ["🕯️","아로마 디퓨저","집 분위기가 한 단계 업그레이드돼요"],
+      ["💐","꽃다발(수국·카네이션)","말로 못 한 감사를 꽃으로 전해요"]
+    ],
+    "family|3|food":[
+      ["🍯","꿀·홍삼·견과 선물 세트","건강을 챙기는 선물 1순위예요"],
+      ["🍊","제철 과일 세트","달고 맛있는 겨울 과일이에요"],
+      ["🍵","고급 차·다과 세트","손님 접대용으로도 좋아요"]
+    ],
+    "family|3|fun":[
+      ["🎲","가족 보드게임 1종","온 가족이 둘러앉아 웃는 시간이에요"],
+      ["🕹️","미니 게임기","추억의 오락실을 집으로 가져와요"],
+      ["🧵","DIY 공예 키트","손으로 만드는 재미가 쏠쏠해요"]
+    ],
+
+    "family|5|practical":[
+      ["💆","목·어깨 마사지기","자주 결리는 어깨에 딱이에요"],
+      ["🧥","기모 가디건·조끼","집에서 입기 좋은 실내복이에요"],
+      ["🦵","발·다리 마사지기","종아리 붓기 완화에 좋아요"]
+    ],
+    "family|5|mood":[
+      ["🌹","프리저브드 플라워","몇 년을 가는 꽃이라 선물이 오래 남아요"],
+      ["🖼️","가족사진 액자·포토북","추억을 선물하는 감동템이에요"],
+      ["💡","무드등·인테리어 조명","집이 훨씬 따뜻해 보여요"]
+    ],
+    "family|5|food":[
+      ["🍖","한우·소고기 선물 세트","프리미엄 식품은 언제나 옳아요"],
+      ["🍲","갈비·우족 탕 키트","집에서 푸짐한 한 끼가 돼요"],
+      ["🎁","견과·홍삼 종합 선물 세트","건강과 맛을 한 번에 챙겨요"]
+    ],
+    "family|5|fun":[
+      ["🎲","파티 보드게임 세트","온 가족이 함께 즐기기 좋아요"],
+      ["🎤","블루투스 노래방 마이크","집이 노래방으로 변신해요"],
+      ["🧩","3D 퍼즐·입체 조립","같이 완성하는 재미가 있어요"]
+    ],
+
+    "family|10|practical":[
+      ["🔥","온수매트·전기요","겨울 침대가 달라지는 효도템이에요"],
+      ["💆","마사지건","온 가족이 다 같이 쓰는 선물이에요"],
+      ["🦶","발마사지기·발세정기","효도 선물의 클래식이에요"]
+    ],
+    "family|10|mood":[
+      ["💐","대형 꽃다발·화병 세트","특별한 날의 주인공으로 만들어 드려요"],
+      ["🖼️","가족사진 대형 액자","집에 걸어두면 볼 때마다 뿌듯해요"],
+      ["🛋️","온열·무드 인테리어 세트","집이 호텔처럼 바뀌어요"]
+    ],
+    "family|10|food":[
+      ["🥩","한우 등심·안심 세트","온 가족 식사를 완성하는 최고의 선물이에요"],
+      ["🦀","대게·랍스터 세트","특별한 크리스마스 만찬이 돼요"],
+      ["🍖","프리미엄 홍삼·건강 세트","오래 드실 수 있는 건강 선물이에요"]
+    ],
+    "family|10|fun":[
+      ["🎤","블루투스 마이크 + 스피커 세트","집이 노래방으로 변해요"],
+      ["🏓","실내 운동기구·홈트 세트","건강한 취미를 선물해요"],
+      ["🎮","가족용 게임기","주말이 기다려지는 집이 돼요"]
+    ],
+
+    /* ================= 친구 ================= */
+    "friend|1|practical":[
+      ["☕","드립백·티백 세트","쉽게 지나가면서도 센스 있는 실용 선물이에요"],
+      ["🧦","보온 양말","겨울엔 무조건 환영받는 아이템이에요"],
+      ["🔌","멀티 충전 케이블","없으면 꼭 필요한 아이템이에요"]
+    ],
+    "friend|1|mood":[
+      ["🕯️","향초·미니 무드등","친구 방 분위기를 바꿔줘요"],
+      ["🧸","미니 인형 키링","가방에 달고 다니는 귀여운 포인트예요"],
+      ["🎄","미니 크리스마스 트리","친구 방에 크리스마스가 찾아와요"]
+    ],
+    "friend|1|food":[
+      ["🍬","젤리·캔디 세트","친구랑 나눠 먹기 좋은 간식이에요"],
+      ["☕","드립백 커피","아침 한 잔의 여유를 선물해요"],
+      ["🍫","초콜릿·과자 세트","간식은 못 참는 친구에게 딱이에요"]
+    ],
+    "friend|1|fun":[
+      ["🎲","미니 보드게임","한 판 하면 시간 순삭이에요"],
+      ["🧩","미니 퍼즐·큐브","취미로 시작하기 딱 좋아요"],
+      ["🎯","다트·미니 게임","방에서 놀 거리가 생겨요"]
+    ],
+
+    "friend|3|practical":[
+      ["🥤","보온 텀블러","매일 쓰는 선물이라 실용 만점이에요"],
+      ["🔋","보조배터리","밖에 나가면 꼭 필요한 필수템이에요"],
+      ["🧣","머플러·장갑","겨울 필수템으로 부담이 없어요"]
+    ],
+    "friend|3|mood":[
+      ["🌹","유리 돔 플라워 무드등","선물 포장 그대로 인기 있는 아이템이에요"],
+      ["🎄","LED 미니 트리 세트","방 꾸미기 좋아하는 친구에게 딱이에요"],
+      ["🕯️","미니 디퓨저","좋은 향이 오래 남아요"]
+    ],
+    "friend|3|food":[
+      ["🍪","수제 쿠키·디저트 세트","포장이 예뻐서 선물하기 좋아요"],
+      ["☕","원두·드립백 세트","커피 좋아하는 친구라면 무조건 좋아해요"],
+      ["🍭","대용량 간식 박스","자취·기숙사 친구에게 필수템이에요"]
+    ],
+    "friend|3|fun":[
+      ["🕹️","레트로 미니 게임기","추억을 자극하는 선물이에요"],
+      ["🎲","보드게임 1종","친구랑 한 판 하기 좋아요"],
+      ["🧩","3D 메탈 퍼즐","같이 만들면 더 재밌어요"]
+    ],
+
+    "friend|5|practical":[
+      ["🎧","무선 이어폰","가성비 좋은 실용 선물이에요"],
+      ["🔌","무선 충전기 세트","책상 위를 깔끔하게 정리해줘요"],
+      ["💆","목 안마기","시험과 업무에 지친 친구에게 좋아요"]
+    ],
+    "friend|5|mood":[
+      ["🕯️","캔들·디퓨저 선물 세트","포장 그대로 선물하기 좋아요"],
+      ["🎁","서프라이즈 언박싱 박스","친구랑 같이 열어보는 재미가 있어요"],
+      ["📷","폴라로이드 카메라","함께한 추억을 사진으로 남겨요"]
+    ],
+    "friend|5|food":[
+      ["🎁","종합 간식 선물 박스","친구랑 나눠 먹기 좋은 구성이에요"],
+      ["🍓","제철 딸기·과일 세트","겨울 한정 과일은 선물 받으면 기뻐요"],
+      ["🍲","밀키트·홈파티 세트","주말 홈파티가 완성돼요"]
+    ],
+    "friend|5|fun":[
+      ["🎲","파티 보드게임 세트","친구들 모이면 필수템이에요"],
+      ["🔊","블루투스 스피커","캠핑과 모임에서 빛을 발해요"],
+      ["🎮","닌텐도 스위치 게임·액세서리","같이 하면 두 배로 재밌어요"]
+    ],
+
+    "friend|10|practical":[
+      ["⌚","스마트워치·밴드","매일 쓰는 선물이라 오래 기억에 남아요"],
+      ["🎧","노이즈캔슬링 이어폰","집중이 필요할 때 최고예요"],
+      ["🔥","온수매트·전기요","겨울 최고의 실용템이에요"]
+    ],
+    "friend|10|mood":[
+      ["📷","인스탁스 카메라","사진 찍는 재미로 가득해요"],
+      ["🕯️","프리미엄 디퓨저 세트","방 분위기를 한 번에 바꿔줘요"],
+      ["🔊","블루투스 스피커","방 분위기와 음악을 동시에 챙겨요"]
+    ],
+    "friend|10|food":[
+      ["🍽️","와인·안주 홈파티 세트","연말 파티를 완성해요"],
+      ["🥩","스테이크·고기 세트","친구와 함께하는 홈파티가 좋아요"],
+      ["🎂","프리미엄 디저트·케이크 세트","생일처럼 특별한 날이 돼요"]
+    ],
+    "friend|10|fun":[
+      ["🎮","닌텐도 스위치 본체","친구랑 같이 하는 최고의 선물이에요"],
+      ["🛴","전동 킥보드","밖에 나가는 재미가 생겨요"],
+      ["🎧","프리미엄 무선 헤드폰","출퇴근과 취미용으로 완벽해요"]
+    ]
+  };
+
+  var state = {t:null, b:null, p:null};
+  function $(id){ return document.getElementById(id); }
+
+  var step1 = $("step1"), step2 = $("step2"), step3 = $("step3"), result = $("result");
+
+  function el(tag, cls, html){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(html !== undefined) n.innerHTML = html;
+    return n;
+  }
+
+  function optButton(icon, label, sub, onClick){
+    var b = el("button", "opt");
+    b.type = "button";
+    b.innerHTML = '<span class="ico" aria-hidden="true">'+icon+'</span>' +
+      '<span class="txt"><b>'+label+'</b>' + (sub ? '<small>'+sub+'</small>' : '') + '</span>';
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  function buildOptions(){
+    var ot = $("optsTarget");
+    TARGETS.forEach(function(x){
+      ot.appendChild(optButton(x.e, x.label, x.sub, function(){ state.t = x.k; go(2); }));
+    });
+    var ob = $("optsBudget");
+    BUDGETS.forEach(function(x){
+      ob.appendChild(optButton(x.e, x.label, x.sub, function(){ state.b = x.k; go(3); }));
+    });
+    var op = $("optsTendency");
+    TENDENCIES.forEach(function(x){
+      op.appendChild(optButton(x.e, x.label, x.sub, function(){ state.p = x.k; showResult(); }));
+    });
+  }
+
+  function go(step){
+    step1.classList.toggle("hide", step !== 1);
+    step2.classList.toggle("hide", step !== 2);
+    step3.classList.toggle("hide", step !== 3);
+    result.classList.toggle("hide", step !== 4);
+    var cur = step === 1 ? step1 : step === 2 ? step2 : step === 3 ? step3 : result;
+    cur.classList.remove("fade");
+    void cur.offsetWidth;
+    cur.classList.add("fade");
+    try { window.scrollTo({top: 0, behavior: "smooth"}); } catch(e){ window.scrollTo(0,0); }
+    if(step !== 4 && location.search){ try { history.replaceState(null, "", location.pathname); } catch(e){} }
+  }
+
+  function linkKeyFor(t, b, p, item){
+    if(item[3]) return item[3];
+    if(p === "food") return "food";
+    if(p === "mood") return "home";
+    if(p === "fun") return (t === "child" || t === "lover" || t === "friend") ? "toy" : "gift";
+    // practical
+    return (t === "family" || t === "coworker") ? "kitchen" : "gift";
+  }
+
+  function find(list, k){ for(var i=0;i<list.length;i++){ if(list[i].k === k) return list[i]; } return null; }
+
+  function shareUrl(){
+    var u = location.origin + location.pathname + "?t=" + state.t + "&b=" + state.b + "&p=" + state.p;
+    return u;
+  }
+
+  function showResult(){
+    var key = state.t + "|" + state.b + "|" + state.p;
+    var list = G[key] || [];
+    var t = find(TARGETS, state.t), b = find(BUDGETS, state.b), p = find(TENDENCIES, state.p);
+
+    // chips
+    var chips = $("chips");
+    chips.innerHTML = "";
+    chips.appendChild(el("span", "chip", t.e + " " + t.label));
+    chips.appendChild(el("span", "chip", b.e + " " + b.label));
+    chips.appendChild(el("span", "chip", p.e + " " + p.label));
+
+    // picks
+    var picks = $("picks");
+    picks.innerHTML = "";
+    var used = {};
+    list.forEach(function(it, idx){
+      var lk = linkKeyFor(state.t, state.b, state.p, it);
+      used[lk] = true;
+      var L = LINKS[lk];
+      var card = el("div", "pick" + (idx === 0 ? " top" : ""));
+      card.innerHTML =
+        '<span class="rank">' + (idx === 0 ? "BEST 1" : idx === 1 ? "2위" : "3위") + '</span>' +
+        '<div class="name"><span class="em" aria-hidden="true">'+it[0]+'</span><span>'+it[1]+'</span></div>' +
+        '<p class="why">'+it[2]+'</p>' +
+        '<a class="cta" data-c="'+lk+'" href="'+L.url+'" target="_blank" rel="noopener sponsored">' +
+          '🛒 쿠팡에서 구경하기 <span>'+L.label+' '+L.until+'</span></a>';
+      picks.appendChild(card);
+    });
+
+    // more links: primary for the combination + general, dedup
+    var primary = state.p === "food" ? "food" : state.p === "mood" ? "home" : state.p === "fun" ? "toy" : "gift";
+    var order = [primary, "gift", "xmas", "home", "toy", "food", "kitchen"];
+    var more = $("moreLinks");
+    more.innerHTML = "";
+    var shown = 0;
+    for(var i=0;i<order.length && shown<3;i++){
+      if(used[order[i]]) continue;
+      var L2 = LINKS[order[i]];
+      var a = el("a", "mini", '<span class="e" aria-hidden="true">'+L2.e+'</span><b>'+L2.label+'</b><small>'+L2.until+'</small>');
+      a.href = L2.url;
+      a.target = "_blank";
+      a.rel = "noopener sponsored";
+      more.appendChild(a);
+      used[order[i]] = true;
+      shown++;
+    }
+    if(shown === 0){ $("moreLinks").parentNode.style.display = "none"; }
+
+    $("comboCount").textContent = "TOP 3";
+    go(4);
+  }
+
+  // back buttons
+  ["back1","back2","back3"].forEach(function(id){
+    var elb = $(id);
+    if(!elb) return;
+    elb.addEventListener("click", function(){
+      if(id === "back2") go(1);
+      else if(id === "back3") go(2);
+      else go(1);
+    });
+  });
+
+  // again
+  $("btnAgain").addEventListener("click", function(){
+    state = {t:null, b:null, p:null};
+    go(1);
+  });
+
+  // toast
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+
+  // share / copy
+  $("btnShare").addEventListener("click", function(){
+    var url = shareUrl();
+    if(navigator.share){
+      navigator.share({title: "🎁 10초 크리스마스 선물 추천기", text: "내 크리스마스 선물 추천 결과 보러 가기!", url: url})
+        .then(function(){ toast("공유 창을 열었어요!"); })
+        .catch(function(){ copyFallback(url); });
+    } else {
+      copyFallback(url);
+    }
+  });
+
+  function copyFallback(url){
+    function done(){ toast("결과 링크가 복사됐어요! 친구에게 보내보세요 📋"); }
+    function fail(){
+      try { window.prompt("아래 링크를 복사해 주세요", url); } catch(e){}
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ legacyCopy(url) ? done() : fail(); });
+    } else {
+      legacyCopy(url) ? done() : fail();
+    }
+  }
+
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  // deep link ?t=&b=&p=
+  (function init(){
+    buildOptions();
+    var q = new URLSearchParams(location.search);
+    var t = q.get("t"), b = q.get("b"), p = q.get("p");
+    if(t && b && p && G[t+"|"+b+"|"+p]){
+      state.t = t; state.b = b; state.p = p;
+      showResult();
+    } else {
+      go(1);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
