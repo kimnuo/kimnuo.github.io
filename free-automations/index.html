@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 Free AI Automations for n8n · Copy, import, done</title>
+<meta name="description" content="Five free n8n workflows powered by Claude: news digest, newsletter drafts, X post drafts, Threads repurposing and an AI support inbox router.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #14161a; --muted: #5b6270; --card: #f5f6f8; --line: #e3e5ea;
+    --accent: #3b5bfd; --accent-fg: #ffffff; --ok: #12805c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1115; --fg: #eceef2; --muted: #9aa1ad; --card: #181b21; --line: #2a2e36;
+            --accent: #7b93ff; --accent-fg: #0f1115; --ok: #4fd1a1; }
+  }
+  :root[data-theme="dark"] { --bg: #0f1115; --fg: #eceef2; --muted: #9aa1ad; --card: #181b21; --line: #2a2e36;
+            --accent: #7b93ff; --accent-fg: #0f1115; --ok: #4fd1a1; }
+  :root[data-theme="light"] { --bg: #ffffff; --fg: #14161a; --muted: #5b6270; --card: #f5f6f8; --line: #e3e5ea;
+            --accent: #3b5bfd; --accent-fg: #ffffff; --ok: #12805c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .tag { font-size: 13px; color: var(--muted); }
+  .theme { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 8px;
+           padding: 6px 10px; cursor: pointer; font-size: 14px; }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 28px 0 10px; }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 20px; }
+  .cta { display: inline-block; background: var(--accent); color: var(--accent-fg); text-decoration: none;
+         padding: 12px 18px; border-radius: 10px; font-weight: 600; }
+  .price { margin-left: 10px; color: var(--ok); font-weight: 600; }
+  .disclosure { font-size: 13px; color: var(--muted); border-left: 3px solid var(--line);
+                padding: 6px 10px; margin: 22px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+          margin: 14px 0; }
+  .card h2 { font-size: 19px; margin: 0 0 4px; }
+  .card p { margin: 0 0 12px; color: var(--muted); }
+  .meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px;
+         padding: 8px 12px; font-size: 14px; cursor: pointer; text-decoration: none; }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  h3 { margin: 36px 0 8px; font-size: 20px; }
+  ol { padding-left: 20px; } li { margin: 4px 0; }
+  code { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 14px; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--muted); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--fg);
+           color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0;
+           transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">galaxyScribe · free-automations</span>
+    <button class="theme" id="theme" aria-label="Toggle dark mode">🌓 Theme</button>
+  </header>
+
+  <h1>5 free AI automations for n8n</h1>
+  <p class="lead">Copy the JSON, paste it into n8n, add your API key. Each workflow takes about 3 minutes to set up and sends every draft to you before anything goes public.</p>
+  <a class="cta" href="#workflows">Get the 5 workflows</a><span class="price">Free · MIT license</span>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you sign up through them, I may earn a commission at no extra cost to you.</p>
+
+  <section id="workflows">
+    <div class="card">
+      <h2>01 · AI news summary → Slack + email</h2>
+      <p>Every morning, reads an RSS feed and sends you a 5-bullet summary with source links.</p>
+      <div class="meta">Trigger: daily 08:00 · Uses: RSS, Claude, Slack, Email</div>
+      <div class="row">
+        <button class="btn primary" data-copy="workflows/01-news-summary-to-slack-email.json">Copy JSON</button>
+        <a class="btn" href="workflows/01-news-summary-to-slack-email.json" download>Download</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>02 · RSS → Substack-ready newsletter draft</h2>
+      <p>Every Friday, turns the week's links into a Markdown newsletter draft and emails it to you.</p>
+      <div class="meta">Trigger: Friday 09:00 · Uses: RSS, Claude, Email</div>
+      <div class="row">
+        <button class="btn primary" data-copy="workflows/02-rss-to-substack-draft.json">Copy JSON</button>
+        <a class="btn" href="workflows/02-rss-to-substack-draft.json" download>Download</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>03 · X post draft generator</h2>
+      <p>Send a topic and get 5 different post drafts in Slack: a tip, a failure story, a build log, a question and a contrarian take.</p>
+      <div class="meta">Trigger: webhook · Uses: Claude, Slack</div>
+      <div class="row">
+        <button class="btn primary" data-copy="workflows/03-x-viral-draft-generator.json">Copy JSON</button>
+        <a class="btn" href="workflows/03-x-viral-draft-generator.json" download>Download</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>04 · Blog / YouTube → Threads drafts</h2>
+      <p>Send a blog URL, or paste a transcript, and get 3 Threads post drafts in Slack.</p>
+      <div class="meta">Trigger: webhook · Uses: HTTP, Claude, Slack</div>
+      <div class="row">
+        <button class="btn primary" data-copy="workflows/04-blog-youtube-to-threads.json">Copy JSON</button>
+        <a class="btn" href="workflows/04-blog-youtube-to-threads.json" download>Download</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>05 · AI customer inquiry router</h2>
+      <p>Classifies contact-form messages as billing, bug, sales or other, flags urgent ones, and posts each to the right Slack channel.</p>
+      <div class="meta">Trigger: webhook · Uses: Claude, Slack</div>
+      <div class="row">
+        <button class="btn primary" data-copy="workflows/05-ai-support-inquiry-router.json">Copy JSON</button>
+        <a class="btn" href="workflows/05-ai-support-inquiry-router.json" download>Download</a>
+      </div>
+    </div>
+  </section>
+
+  <h3>Set it up in 3 steps</h3>
+  <ol>
+    <li>In n8n, press <code>Ctrl/⌘ + V</code> on an empty canvas to paste the JSON, or use <b>Import from File</b>.</li>
+    <li>Open the <b>Config</b> node and fill in your feed URL, Slack channel and email address.</li>
+    <li>Add a <b>Header Auth</b> credential named <code>x-api-key</code> with your Anthropic API key, then click <b>Test workflow</b>.</li>
+  </ol>
+  <div class="row">
+    <a class="btn" href="README.md">Full README</a>
+    <a class="btn" href="[N8N_LINK]" rel="sponsored noopener" target="_blank">Get n8n</a>
+    <a class="btn" href="https://www.make.com/en/register?pc=galaxyscribe" rel="sponsored noopener" target="_blank">Prefer Make? Start free</a>
+  </div>
+
+  <h3>Want voice too?</h3>
+  <p>Turn your daily summary or newsletter into audio with ElevenLabs: send the Claude output to their text-to-speech API in one more HTTP Request node.</p>
+  <a class="btn" href="https://try.elevenlabs.io/uzr3lujlnjqy" rel="sponsored noopener" target="_blank">Try ElevenLabs</a>
+
+  <footer>
+    <p>Always check AI drafts before publishing. API usage is billed to your own accounts.</p>
+    <p>More free tools: <a href="../free-ai-pack/">Free AI Pack</a> · <a href="../">Gift picker</a></p>
+  </footer>
+</div>
+<div class="toast" id="toast">Copied! Paste it into n8n.</div>
+<script>
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved) root.dataset.theme = saved;
+  document.getElementById('theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+  });
+  const toast = document.getElementById('toast');
+  function show(msg) {
+    toast.textContent = msg; toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try {
+        const res = await fetch(btn.dataset.copy);
+        if (!res.ok) throw new Error(res.status);
+        await navigator.clipboard.writeText(await res.text());
+        show('Copied! Paste it into n8n.');
+      } catch (e) {
+        show('Copy failed: use Download instead.');
+      }
+    });
+  });
+</script>
+</body>
+</html>
